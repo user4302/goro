@@ -9,9 +9,8 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
-from goro.commands.status import status_repo, status_all
-from goro.commands.sync import sync_repository, sync_all_repositories
-from goro.commands.edit import edit_repository
+# Import from package level instead of individual files
+from goro.commands import status_repo, status_all, sync_repository, sync_all_repositories, edit_repository
 from goro.config import Config, RepoConfig
 
 app = typer.Typer(name="goro", help="GORO - A Git Repository Manager")
@@ -25,7 +24,6 @@ def version_callback(value: bool):
 
         console.print(f"goro v{__version__}")
         raise typer.Exit()
-
 
 @app.callback(invoke_without_command=True)
 def main(
