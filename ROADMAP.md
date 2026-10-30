@@ -39,9 +39,16 @@
 ## Plugin System
 
 ### Core Functionality
-- [ ] Plugin loader
+- [x] Plugin loader
   - [ ] Development
   - [ ] Testing
+- [x] Plugin discovery & registry engine (Phase 1 complete)
+  - [x] Automatic scanning of `~/.goro/plugins/` with auto-create directory
+  - [x] Reading custom plugin paths from configuration (`plugin_paths`)
+  - [x] Filtering `.py` files, ignoring private modules (`__init__.py`, `_*`)
+  - [x] Dynamic loading via `importlib.machinery.SourceFileLoader` (safe, no install needed)
+  - [x] In-memory `PluginRegistry` with unique identifier mapping
+  - [x] Graceful error isolation (syntax/import errors logged via Rich without crashing startup)
 - [ ] Plugin configuration in repo settings
   - [ ] Development
   - [ ] Testing
@@ -163,6 +170,8 @@
 ### v2.0.0
 - [ ] Full plugin ecosystem
 - [ ] Advanced dependency management
+  - [x] Development
+  - [ ] Testing
 - [ ] Enterprise features
 
 ---
